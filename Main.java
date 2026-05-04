@@ -1,15 +1,13 @@
 import java.util.ArrayList;
-public class Main {
- static ArrayList<String> students = new ArrayList<>();
 
- static void addStudent(String name) {
+public class Main {
+    static ArrayList<String> students = new ArrayList<>();
+
+    static void addStudent(String name) {
         students.add(name);
         System.out.println(name + " added.");
-
-
     }
-
-
+    
     static void viewStudents() {
         System.out.println("Student List:");
         for (String s : students) {
@@ -18,22 +16,44 @@ public class Main {
     }
 
     static void deleteStudent(String name) {
- students.remove(name);
- System.out.println(name + " removed.");
+        students.remove(name);
+        System.out.println(name + " removed.");
+        }
+
+    static void countStudents() {
+        System.out.println("Total students: " + students.size());
+        }
+        
+    static void searchStudent(String name) {
+        boolean found = false;
+
+    for (String s : students) {
+        if (s.toUpperCase().equals(name.toUpperCase())) {
+            System.out.println(name + " found.");
+            found = true;
+            break;
+        }
+    }
+
+    if (!found) {
+        System.out.println(name + " not found.");
+    }
 }
 
-static void countStudents() {
- System.out.println("Total students: " + students.size());
-}
 
  public static void main(String[] args) {
- System.out.println("Student Record Manager");
+    System.out.println("Student Record Manager");
+    
+    addStudent("Alice");
+    addStudent("Bob");
 
- addStudent("Alice");
-addStudent("Bob");
+    viewStudents();
+    deleteStudent("Alice");
+    countStudents();
 
-viewStudents();
-deleteStudent("Alice");
-countStudents();
- }
+    searchStudent("alice");
+    searchStudent("John");
+
+    }
+
 }
