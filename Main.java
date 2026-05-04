@@ -37,8 +37,21 @@ public class Main {
 
     if (!found) {
         System.out.println(name + " not found.");
+        }
     }
-}
+
+    static void updateStudent (String oldName, String newName){
+        for (int i=0; i<students.size(); i++){
+            if (students.get(i).toUpperCase().equals(oldName.toUpperCase())) {
+                students.set(i, newName);
+                System.out.println(oldName + " updated to "+ newName);
+                return;
+            }
+        }
+        System.out.println(oldName + " not found.");
+    }
+
+
 
 
  public static void main(String[] args) {
@@ -53,6 +66,9 @@ public class Main {
 
     searchStudent("alice");
     searchStudent("John");
+
+    updateStudent ("Alice", "Emma");
+    viewStudents();
 
     }
 
